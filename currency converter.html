@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Currency Converter App</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        .converter-card {
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
+        }
+
+        .swap-btn {
+            transition: 0.3s ease;
+        }
+
+        .swap-btn:hover {
+            transform: rotate(180deg);
+        }
+
+        select,
+        input {
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm px-6 py-5">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <h1 class="text-2xl font-extrabold text-indigo-600">
+                Currency<span class="text-gray-800">X</span>
+            </h1>
+
+            <div class="hidden md:flex gap-8 text-gray-600 font-medium">
+                <a href="#" class="hover:text-indigo-600">Home</a>
+                <a href="#converter" class="hover:text-indigo-600">Converter</a>
+                <a href="#about" class="hover:text-indigo-600">About</a>
+            </div>
+
+            <button class="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">
+                Get Started
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16 px-5 text-center">
+
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-5">
+            Currency Converter
+        </h2>
+
+        <p class="text-indigo-100 text-lg max-w-xl mx-auto">
+            Convert your money into different currencies
+            with real-time exchange rates.
+        </p>
+
+    </section>
+
+
+    <!-- Converter Section -->
+    <section id="converter" class="px-5 py-16">
+
+        <div class="max-w-xl mx-auto">
+
+            <div class="bg-white rounded-3xl p-7 md:p-10 converter-card">
+
+                <div class="text-center mb-8">
+
+                    <h3 class="text-2xl font-bold text-gray-800">
+                        Exchange Currency
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Choose currencies and enter your amount.
+                    </p>
+
+                </div>
+
+
+                <!-- Amount Input -->
+                <div class="mb-6">
+
+                    <label class="block text-gray-700 font-semibold mb-3">
+                        Enter Amount
+                    </label>
+
+                    <input type="number" id="amount" value="100" min="0" step="any" placeholder="Enter amount"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 text-xl font-semibold focus:border-indigo-500">
+
+                </div>
+
+
+                <!-- Currency Selection -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
+
+                    <!-- From Currency -->
+                    <div>
+
+                        <label class="block text-gray-700 font-semibold mb-3">
+                            From
+                        </label>
+
+                        <select id="fromCurrency"
+                            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 font-semibold">
+
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="PKR">🇵🇰 PKR - Pakistani Rupee</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="AED">🇦🇪 AED - UAE Dirham</option>
+                            <option value="SAR">🇸🇦 SAR - Saudi Riyal</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- To Currency -->
+                    <div>
+
+                        <label class="block text-gray-700 font-semibold mb-3">
+                            To
+                        </label>
+
+                        <select id="toCurrency"
+                            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 font-semibold">
+
+                            <option value="PKR">🇵🇰 PKR - Pakistani Rupee</option>
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="AED">🇦🇪 AED - UAE Dirham</option>
+                            <option value="SAR">🇸🇦 SAR - Saudi Riyal</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Swap Button -->
+                <div class="flex justify-center -my-1 relative z-10">
+
+                    <button id="swapBtn"
+                        class="swap-btn bg-indigo-600 text-white w-12 h-12 rounded-full text-2xl shadow-lg border-4 border-white"
+                        title="Swap currencies">
+                        ⇅
+                    </button>
+
+                </div>
+
+
+                <!-- Convert Button -->
+                <button id="convertBtn"
+                    class="w-full gradient-bg text-white font-bold py-4 rounded-xl mt-6 hover:opacity-90 transition">
+                    Convert Currency
+                </button>
+
+
+                <!-- Result -->
+                <div class="mt-8 bg-indigo-50 rounded-2xl p-6 text-center">
+
+                    <p class="text-gray-500 font-medium mb-2">
+                        Converted Amount
+                    </p>
+
+                    <h2 id="result" class="text-3xl md:text-4xl font-extrabold text-indigo-700">
+                        0.00 PKR
+                    </h2>
+
+                    <p id="rate" class="text-sm text-gray-500 mt-4">
+                        Exchange rate will appear here.
+                    </p>
+
+                </div>
+
+                <p id="status" class="text-center text-sm text-gray-500 mt-4">
+                    Ready to convert.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section id="about" class="py-14 px-5">
+
+        <div class="max-w-6xl mx-auto text-center">
+
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">
+                Why Use CurrencyX?
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-7">
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-4">🌍</div>
+                    <h3 class="font-bold text-xl mb-3">Multiple Currencies</h3>
+                    <p class="text-gray-500">
+                        Convert between different international currencies.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-bold text-xl mb-3">Live Exchange Rates</h3>
+                    <p class="text-gray-500">
+                        Get the latest available exchange rates through an API.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="font-bold text-xl mb-3">Easy to Use</h3>
+                    <p class="text-gray-500">
+                        Simple, responsive and user-friendly interface.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-7 text-center">
+
+        <h2 class="font-bold text-xl mb-2">
+            CurrencyX
+        </h2>
+
+        <p class="text-gray-400 text-sm">
+            © 2026 CurrencyX. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const amountInput = document.getElementById("amount");
+
+        const fromCurrency = document.getElementById("fromCurrency");
+
+        const toCurrency = document.getElementById("toCurrency");
+
+        const convertBtn = document.getElementById("convertBtn");
+
+        const swapBtn = document.getElementById("swapBtn");
+
+        const result = document.getElementById("result");
+
+        const rateText = document.getElementById("rate");
+
+        const statusText = document.getElementById("status");
+
+
+        // Currency Conversion Function
+
+        async function convertCurrency() {
+
+            const amount = Number(amountInput.value);
+
+            const from = fromCurrency.value;
+
+            const to = toCurrency.value;
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+
+                result.innerText = "Enter a valid amount";
+
+                rateText.innerText = "";
+
+                statusText.innerText = "Please enter an amount greater than zero.";
+
+                return;
+
+            }
+
+            if (from === to) {
+
+                result.innerText = amount.toLocaleString("en-US", {
+                    maximumFractionDigits: 4
+                }) + " " + to;
+
+                rateText.innerText = `1 ${from} = 1 ${to}`;
+
+                statusText.innerText = "Same currency selected.";
+
+                return;
+
+            }
+
+            try {
+
+                statusText.innerText = "Fetching latest exchange rate...";
+
+                convertBtn.disabled = true;
+
+                convertBtn.innerText = "Converting...";
+
+                const response = await fetch(
+                    `https://open.er-api.com/v6/latest/${from}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch exchange rates.");
+                }
+
+                const data = await response.json();
+
+                if (data.result !== "success" || !data.rates[to]) {
+                    throw new Error("Exchange rate unavailable.");
+                }
+
+                const exchangeRate = data.rates[to];
+
+                const convertedAmount = amount * exchangeRate;
+
+                result.innerText =
+                    convertedAmount.toLocaleString("en-US", {
+                        maximumFractionDigits: 4
+                    }) + " " + to;
+
+                rateText.innerText =
+                    `1 ${from} = ${exchangeRate.toFixed(4)} ${to}`;
+
+                statusText.innerText =
+                    "Last updated: " + data.time_last_update_utc;
+
+            }
+
+            catch (error) {
+
+                result.innerText = "Conversion unavailable";
+
+                rateText.innerText = "";
+
+                statusText.innerText =
+                    "Please check your internet connection and try again.";
+
+                console.error(error);
+
+            }
+
+            finally {
+
+                convertBtn.disabled = false;
+
+                convertBtn.innerText = "Convert Currency";
+
+            }
+
+        }
+
+
+        // Convert Button
+
+        convertBtn.addEventListener("click", convertCurrency);
+
+
+        // Swap Currency Button
+
+        swapBtn.addEventListener("click", function () {
+
+            const temp = fromCurrency.value;
+
+            fromCurrency.value = toCurrency.value;
+
+            toCurrency.value = temp;
+
+            convertCurrency();
+
+        });
+
+
+        // Automatic Conversion
+
+        amountInput.addEventListener("input", convertCurrency);
+
+        fromCurrency.addEventListener("change", convertCurrency);
+
+        toCurrency.addEventListener("change", convertCurrency);
+
+
+        // Initial Conversion
+
+        convertCurrency();
+
+    </script>
+
+</body>
+
+</html>
+<script>const response = await fetch(
+        `https://open.er-api.com/v6/latest/${from}`
+    );
+
+    const data = await response.json();
+
+    const exchangeRate = data.rates[to];
+
+    const convertedAmount = amount * exchangeRate;</script>
